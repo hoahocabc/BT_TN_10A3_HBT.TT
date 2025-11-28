@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- TITLE -->
+    <title>LỚP 10A3 HBT-TT - Tìm Hiểu Danh Lam Thắng Cảnh Việt Nam</title>
+    <style>
+        :root {
+            --primary-color: #00695c;
+            --secondary-color: #b2dfdb;
+            --accent-color: #ff6f00;
+            --text-color: #333;
+            --white: #ffffff;
+            /* MÀU ĐỘI */
+            --team-1: #d32f2f; /* Đỏ */
+            --team-2: #1976d2; /* Xanh Dương */
+            --team-3: #388e3c; /* Xanh Lá */
+            --team-4: #fbc02d; /* Vàng */
+            --bg-gradient: linear-gradient(135deg, #e0f7fa 0%, #80deea 100%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            background: var(--bg-gradient);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-color);
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 8px 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+        h1 { font-size: 1.3rem; text-transform: uppercase; margin: 0; letter-spacing: 1px; line-height: 1.4; }
+        .sub-title { font-size: 1.1rem; color: #ffcc80; font-weight: bold; display: block; margin-bottom: 2px;}
+
+        /* NAVIGATION */
+        .nav-tabs {
+            display: flex; justify-content: center; padding: 8px; gap: 15px; flex-shrink: 0;
+            background: rgba(255,255,255,0.3);
+        }
+        .nav-btn {
+            padding: 6px 25px; border: none; border-radius: 20px; background: var(--white);
+            color: var(--primary-color); font-weight: bold; cursor: pointer; font-size: 0.95rem;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+        }
+        .nav-btn.active { background: var(--accent-color); color: var(--white); transform: scale(1.05); }
+
+        /* MAIN CONTAINER */
+        .main-container {
+            flex: 1; position: relative; width: 100%; height: 100%; margin: 0 auto;
+            padding: 10px; display: flex; flex-direction: column; overflow: hidden;
+        }
+        .tab-content { display: none; height: 100%; width: 100%; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- TAB 1: WHEEL LAYOUT --- */
+        .tab-team-layout {
+            display: flex; width: 100%; max-width: 1200px; margin: 0 auto; height: 100%; gap: 20px;
+            align-items: center; justify-content: center;
+        }
+        
+        /* Wheel Section */
+        .wheel-section {
+            flex: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.6); border-radius: 20px; padding: 20px; height: 95%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .wheel-wrapper { position: relative; width: 45vmin; height: 45vmin; margin-bottom: 20px; }
+        .wheel {
+            width: 100%; height: 100%; border-radius: 50%; border: 8px solid #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            background: conic-gradient(
+                var(--team-1) 0deg 90deg, 
+                var(--team-2) 90deg 180deg, 
+                var(--team-3) 180deg 270deg, 
+                var(--team-4) 270deg 360deg
+            );
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+        
+        .wheel-label {
+            position: absolute; top: 50%; left: 50%;
+            font-weight: bold; color: white; font-size: 1.5rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+            white-space: nowrap; pointer-events: none;
+        }
+        
+        .lbl-1 { transform: rotate(45deg) translate(12vmin) rotate(-45deg) translate(-50%, -50%); }
+        .lbl-2 { transform: rotate(135deg) translate(12vmin) rotate(-135deg) translate(-50%, -50%); }
+        .lbl-3 { transform: rotate(225deg) translate(12vmin) rotate(-225deg) translate(-50%, -50%); }
+        .lbl-4 { transform: rotate(315deg) translate(12vmin) rotate(-315deg) translate(-50%, -50%); }
+
+        .wheel-pointer {
+            position: absolute; top: -25px; left: 50%; transform: translateX(-50%);
+            border-left: 20px solid transparent; border-right: 20px solid transparent; 
+            border-top: 40px solid #333; z-index: 2;
+        }
+        .spin-btn {
+            padding: 10px 35px; font-size: 1.2rem; background: var(--accent-color); color: white;
+            border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 0 #c45900;
+        }
+        .spin-btn:active { transform: translateY(4px); box-shadow: none; }
+        .team-result { margin-top: 15px; font-size: 1.4rem; font-weight: bold; height: 40px; text-align: center; }
+
+        /* Stats Section */
+        .stats-section {
+            flex: 1; background: white; border-radius: 15px; padding: 20px; height: 95%;
+            display: flex; flex-direction: column; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            max-width: 300px;
+        }
+        .stats-header { font-size: 1.1rem; font-weight: bold; margin-bottom: 15px; text-align: center; color: var(--primary-color); border-bottom: 2px solid #eee; padding-bottom: 10px;}
+        .team-stat-row {
+            display: flex; justify-content: space-between; padding: 12px 10px; 
+            border-radius: 8px; margin-bottom: 8px; font-weight: bold; color: white;
+            align-items: center;
+        }
+        .bg-t1 { background-color: var(--team-1); }
+        .bg-t2 { background-color: var(--team-2); }
+        .bg-t3 { background-color: var(--team-3); }
+        .bg-t4 { background-color: var(--team-4); }
+        .stat-count { background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 10px; }
+
+        /* --- TAB 2: GAME PLAY --- */
+        .tab-play-layout { display: flex; flex-direction: column; height: 100%; width: 100%; max-width: 1300px; margin: 0 auto; }
+
+        .scoreboard-bar {
+            display: flex; justify-content: center; gap: 20px; background: var(--white);
+            padding: 8px; border-radius: 10px; margin-bottom: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); flex-shrink: 0;
+        }
+        .score-item { font-weight: bold; font-size: 1rem; padding: 4px 15px; border-radius: 15px; border: 2px solid transparent; min-width: 100px; text-align: center;}
+        .sc-1 { color: var(--team-1); border-color: var(--team-1); }
+        .sc-2 { color: var(--team-2); border-color: var(--team-2); }
+        .sc-3 { color: var(--team-3); border-color: var(--team-3); }
+        .sc-4 { color: var(--team-4); border-color: var(--team-4); }
+
+        .game-board-container {
+            flex: 1; overflow-y: auto; background: rgba(255,255,255,0.6);
+            border-radius: 10px; padding: 10px;
+            display: flex; justify-content: center;
+            align-items: center;
+        }
+        .game-board { 
+            display: grid; 
+            grid-template-rows: repeat(6, 1fr); /* Cố định 6 hàng */
+            grid-auto-flow: column; 
+            gap: 5px; 
+            width: 100%;
+            height: 100%;
+        }
+        .question-card {
+            background: var(--white); border: 1px solid #90a4ae; border-radius: 4px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; font-weight: bold; color: var(--primary-color); cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1); transition: all 0.1s;
+            min-width: 45px;
+        }
+        .question-card:hover { transform: scale(1.15); background: var(--secondary-color); z-index: 5; border-color: var(--primary-color); }
+        .question-card.answered { background-color: #cfd8dc; color: #90a4ae; border-color: #b0bec5; pointer-events: none; }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center;
+            z-index: 100; opacity: 0; transition: opacity 0.2s;
+        }
+        .modal-overlay.open { display: flex; opacity: 1; }
+        .modal-content {
+            background: white; width: 95%; max-width: 900px; max-height: 95vh; overflow-y: auto;
+            padding: 20px; border-radius: 15px; position: relative; display: flex; flex-direction: column;
+        }
+        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 2rem; cursor: pointer; color: #aaa; }
+        .close-modal:hover { color: red; }
+
+        /* TIMER SECTION */
+        .timer-wrapper {
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 10px; gap: 15px;
+        }
+        .timer-circle {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: #eee; border: 3px solid var(--accent-color);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: bold; color: var(--accent-color);
+        }
+        .start-timer-btn {
+            padding: 6px 15px; background: var(--primary-color); color: white; 
+            border: none; border-radius: 5px; cursor: pointer; font-weight: bold;
+        }
+        .start-timer-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+        .modal-question {
+            font-size: 1.2rem; margin-bottom: 15px; color: var(--primary-color); font-weight: 600;
+            border-bottom: 1px solid #eee; padding-bottom: 10px;
+        }
+        .answers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        .answer-box {
+            padding: 10px; font-size: 1rem; border: 2px solid #ddd; border-radius: 8px; background: #f9f9f9;
+        }
+        .answer-box.correct-reveal {
+            background: #c8e6c9; border-color: #2e7d32; color: #1b5e20; font-weight: bold;
+        }
+        .answer-box.correct-reveal::after {
+            content: '✔ ĐÚNG'; float: right; font-weight: bold; color: green;
+        }
+
+        /* TEAM INPUT AREA */
+        .team-input-area {
+            background: #f0f4c3; padding: 10px; border-radius: 10px; border: 1px dashed #999;
+            margin-bottom: 10px;
+        }
+        .team-inputs-grid { display: flex; justify-content: space-around; gap: 10px; }
+        .team-select-box {
+            display: flex; flex-direction: column; align-items: center; width: 22%;
+            padding: 8px; border-radius: 8px; background: white; transition: 0.3s;
+        }
+        .team-select-box label { font-weight: bold; margin-bottom: 5px; font-size: 0.85rem; }
+        .team-select-box select {
+            padding: 4px; font-size: 1rem; width: 100%; text-align: center; border: 1px solid #ccc; border-radius: 4px;
+        }
+        
+        .team-select-box.correct-team { background-color: #4caf50; color: white; }
+        .team-select-box.wrong-team { background-color: #ef5350; color: white; }
+
+        .modal-controls { text-align: center; margin-top: 5px; }
+        .reveal-btn {
+            background: var(--accent-color); color: white; border: none; padding: 10px 30px;
+            font-size: 1.1rem; border-radius: 5px; cursor: pointer;
+        }
+        .reveal-btn:hover { background: #ef6c00; }
+        .reveal-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <span class="sub-title">LỚP 10A3 HBT-TT</span>
+    <h1>TÌM HIỂU DANH LAM THẮNG CẢNH VIỆT NAM</h1>
+</header>
+
+<div class="nav-tabs">
+    <button class="nav-btn active" onclick="switchTab('team')">Vòng Quay Chọn Đội</button>
+    <button class="nav-btn" onclick="switchTab('play')">Vào Chơi</button>
+</div>
+
+<div class="main-container">
+    <!-- TAB 1: CHỌN ĐỘI -->
+    <div id="tab-team" class="tab-content active">
+        <div class="tab-team-layout">
+            <!-- Bên trái: Vòng quay -->
+            <div class="wheel-section">
+                <div class="wheel-wrapper">
+                    <div class="wheel-pointer"></div>
+                    <div class="wheel" id="wheel">
+                        <div class="wheel-label lbl-1">ĐỘI 2</div>
+                        <div class="wheel-label lbl-2">ĐỘI 3</div>
+                        <div class="wheel-label lbl-3">ĐỘI 4</div>
+                        <div class="wheel-label lbl-4">ĐỘI 1</div>
+                    </div>
+                </div>
+                <button class="spin-btn" onclick="spinWheel()">QUAY SỐ</button>
+                <div class="team-result" id="teamResult"></div>
+            </div>
+
+            <!-- Bên phải: Bảng thành viên -->
+            <div class="stats-section">
+                <div class="stats-header">THÀNH VIÊN</div>
+                <div class="team-stat-row bg-t1">
+                    <span>Đội 1</span>
+                    <span class="stat-count" id="stat-1">0/12</span>
+                </div>
+                <div class="team-stat-row bg-t2">
+                    <span>Đội 2</span>
+                    <span class="stat-count" id="stat-2">0/12</span>
+                </div>
+                <div class="team-stat-row bg-t3">
+                    <span>Đội 3</span>
+                    <span class="stat-count" id="stat-3">0/12</span>
+                </div>
+                <div class="team-stat-row bg-t4">
+                    <span>Đội 4</span>
+                    <span class="stat-count" id="stat-4">0/12</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: VÀO CHƠI -->
+    <div id="tab-play" class="tab-content">
+        <div class="tab-play-layout">
+            <!-- Scoreboard -->
+            <div class="scoreboard-bar">
+                <div class="score-item sc-1" id="score-1">Đội 1: 0</div>
+                <div class="score-item sc-2" id="score-2">Đội 2: 0</div>
+                <div class="score-item sc-3" id="score-3">Đội 3: 0</div>
+                <div class="score-item sc-4" id="score-4">Đội 4: 0</div>
+            </div>
+            <!-- Question Grid -->
+            <div class="game-board-container">
+                <div class="game-board" id="gameBoard"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CÂU HỎI -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        
+        <!-- Timer Section -->
+        <div class="timer-wrapper">
+            <h2 id="modalTitle" style="color:#777; font-size: 0.9rem; margin: 0;">Câu X</h2>
+            <div class="timer-circle" id="timerDisplay">10</div>
+            <button class="start-timer-btn" id="startTimerBtn" onclick="startTimer()">BẮT ĐẦU</button>
+        </div>
+        
+        <div class="modal-question" id="questionText">Nội dung...</div>
+        
+        <div class="answers-grid" id="answersGrid"></div>
+
+        <!-- KHU VỰC CHỌN ĐÁP ÁN CỦA CÁC ĐỘI -->
+        <div class="team-input-area">
+            <div class="team-inputs-grid">
+                <!-- Loop 4 teams -->
+                <div class="team-select-box" id="box-team-1">
+                    <label style="color:var(--team-1)">Đội 1</label>
+                    <select id="select-team-1">
+                        <option value="-1">-</option>
+                        <option value="0">A</option>
+                        <option value="1">B</option>
+                        <option value="2">C</option>
+                        <option value="3">D</option>
+                    </select>
+                </div>
+                <div class="team-select-box" id="box-team-2">
+                    <label style="color:var(--team-2)">Đội 2</label>
+                    <select id="select-team-2">
+                        <option value="-1">-</option>
+                        <option value="0">A</option>
+                        <option value="1">B</option>
+                        <option value="2">C</option>
+                        <option value="3">D</option>
+                    </select>
+                </div>
+                <div class="team-select-box" id="box-team-3">
+                    <label style="color:var(--team-3)">Đội 3</label>
+                    <select id="select-team-3">
+                        <option value="-1">-</option>
+                        <option value="0">A</option>
+                        <option value="1">B</option>
+                        <option value="2">C</option>
+                        <option value="3">D</option>
+                    </select>
+                </div>
+                <div class="team-select-box" id="box-team-4">
+                    <label style="color:var(--team-4)">Đội 4</label>
+                    <select id="select-team-4">
+                        <option value="-1">-</option>
+                        <option value="0">A</option>
+                        <option value="1">B</option>
+                        <option value="2">C</option>
+                        <option value="3">D</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-controls">
+            <button class="reveal-btn" id="revealBtn" onclick="revealAnswer()">HIỆN ĐÁP ÁN</button>
+        </div>
+    </div>
+</div>
+
+<!-- SOUNDS -->
+<audio id="sound-correct" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"></audio>
+<audio id="sound-wrong" src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3"></audio>
+<audio id="sound-alarm" src="https://assets.mixkit.co/active_storage/sfx/995/995-preview.mp3"></audio>
+
+<script>
+// --- DATA PROCESSING (Đã thêm thủ công 3 đáp án nhiễu cho mỗi câu) ---
+// Format: Question \n ?P N \n Correct Answer | Distractor 1 | Distractor 2 | Distractor 3
+const rawText = `
+Cu 1
+Hồ nào nổi tiếng xa gần,
+Vua Lê trả kiếm cho thần Kim Quy?
+?P N
+Hồ Hoàn Kiếm | Hồ Tây | Hồ Ba Bể | Hồ Xuân Hương
+Cu 2
+Thành nào xây chỉ một đêm,
+Có hình xoắn ốc thừa tên là gì?
+?P N
+Thành Cổ Loa | Thành Thăng Long | Thành Nhà Hồ | Thành Tây Đô
+Cu 3
+Thành nào vua mộng thấy rồng bay lên?
+?P N
+Thành Thăng Long | Thành Cổ Loa | Thành Hoa Lư | Thành Huế
+Cu 4
+Chùa nào là chốn danh lam,
+Giữa lòng Hà Nội có ngàn năm hơn?
+?P N
+Chùa Một Cột | Chùa Hương | Chùa Bái Đính | Chùa Thiên Mụ
+Cu 5
+Nước non ngàn dặm ra đi,
+Tình riêng đành gác chỉ vì nước non.
+Má thường cho phận hồng nhan,
+Hai châu nào đổi má nàng Huyền Trân?
+?P N
+Châu Ô và Châu Rí | Châu Hoan và Châu Ái | Châu Giao và Châu Chỉ | Châu Đốc và Châu Giang
+Cu 6
+Một vùng trời nước mênh mông
+Bâng khuâng truyền thuyết Trâu Vàng truyền lưu
+Tiếng chuông Trấn Quốc chiều chiều
+Thăng Long nghìn thuở bao nhiêu tình người.
+?P N
+Hồ Tây | Hồ Gươm | Hồ Trúc Bạch | Hồ Thiền Quang
+Cu 7
+Vịnh nào phong cảnh hữu tình,
+Kỳ quan thế giới ớ bình chọn ra?
+?P N
+Vịnh Hạ Long | Vịnh Cam Ranh | Vịnh Lăng Cô | Vịnh Xuân Đài
+Cu 8
+Đảo nào to nhất nước ta?
+Đảo nào quần thể ở xa đất liền?
+?P N
+Đảo Phú Quốc và quần đảo Trường Sa - Hoàng Sa | Đảo Cát Bà và quần đảo Nam Du | Đảo Côn Sơn và quần đảo Thổ Chu | Đảo Lý Sơn và quần đảo Cô Tô
+Cu 9
+Vịnh nào mà có chữ Cam?
+?P N
+Vịnh Cam Ranh | Vịnh Cam Lâm | Vịnh Cam Ly | Vịnh Cam Đường
+Cu 10
+Bến gì tấp nập bán mua
+Lừng danh ngôi chợ đất xưa Sài Thành?
+?P N
+Bến Thành | Bến Nghé | Bến Tre | Bến Bình Đông
+Cu 11
+Là nơi thắng cảnh đảo gần núi xa
+Trong vịnh bắc bộ nước ta,
+Được cả thế giới cho là kỳ quan.
+Núi Voi Phục, suối Giải Oan,
+Suối reo như những cung đàn huyền mơ
+Làm say lòng những khách thơ,
+Là động nào vậy xin cho biết cùng?
+?P N
+Động Hương Tích | Động Phong Nha | Động Thiên Đường | Động Từ Thức
+Cu 12
+Đảo gì nghe tên gọi
+Cứ ngỡ vương quốc giàu
+Có suối Tranh thơ mộng
+Nổi danh bãi tắm Sao
+Một lần về thăm đảo
+Muốn lén nhớ và yêu?
+?P N
+Đảo Phú Quốc | Đảo Phú Quý | Đảo Phú Bình | Đảo Phú Gia
+Cu 13 
+Đường vô xứ Nghệ quanh quanh,
+Non xanh nước biếc như tranh họa đồ.
+Yêu em anh cũng muốn về,
+Sợ truông nhà Hồ sợ phá gì hở Bán?
+?P N
+Truông Nhà Hồ và Phá Tam Giang | Truông Bồn và Phá Hạc Hải | Truông Mây và Phá Láng | Truông Cả và Phá Tam Điệp
+Cu 14
+Ngược lên phía bắc Lạng Sơn
+Có một cửa ải mang tên là gì?
+Bắc Nam ngăn một lối đi,
+Bao nhiêu chiến tích khắc ghi sử vàng.
+?P N
+Ải Nam Quan | Ải Chi Lăng | Ải Vân | Ải Khau Phạ
+Cu 15
+Nơi nào ở huyện Chí Linh
+Khi xưa Nguyễn Trãi ở về ẩn cư?
+?P N
+Côn Sơn | Yên Tử | Chùa Hương | Tam Đảo
+Cu 16
+Nơi nào đỉa lội ròi nùi,
+Muỗi kêu như sáo làm người thất kinh?
+?P N
+Rừng U Minh | Rừng Cúc Phương | Rừng Nam Cát Tiên | Rừng Sác
+Cu 17
+Đảo nào rừng lớn ngoài khơi,
+Từ lâu nổi tiếng là nơi giam tù?
+?P N
+Côn Đảo | Phú Quốc | Lý Sơn | Bạch Long Vĩ
+Cu 18
+Nơi nào bát ngát hương sen
+Giữa mùa hoa, Bác Hồ ta chào đời?
+?P N
+Làng Sen | Làng Chùa | Làng Vạn Phúc | Làng Bát Tràng
+Cu 19
+Nơi nào lịch sử ghi danh,
+Nguyễn Huệ đại phá tan tành quân Xiêm?
+?P N
+Rạch Gầm - Xoài Mút | Bạch Đằng | Chi Lăng | Đống Đa
+Cu 20
+Nơi nào có phố Kỳ Lừa
+Có nàng Tô Thị, có chùa Tam Thanh?
+?P N
+Đồng Đăng (Lạng Sơn) | Cao Bằng | Bắc Kạn | Hà Giang
+Cu 21
+Sông nào có cầu Á Rồng?
+Ải nào chém giặc Liễu Thăng bay đầu?
+?P N
+Sông Ba và Ải Chi Lăng | Sông Hồng và Ải Nam Quan | Sông Mã và Ải Vân | Sông Đà và Ải Khau Phạ
+Cu 22
+Sông nào trước? Sông nào sau?
+Nhớ rằng uốn khúc đậm màu phù sa.
+?P N
+Sông Tiền và sông Hậu | Sông Hồng và sông Đà | Sông Cả và sông Mã | Sông Lô và sông Gâm
+Cu 23
+Sông nào chia cắt sơn hà
+Dưới thời Trịnh Nguyễn thật là xót xa?
+?P N
+Sông Gianh | Sông Bến Hải | Sông Hương | Sông Thạch Hãn
+Cu 24
+Sông nào lạnh lẽo tâm can
+Chảy qua Đà Nẵng, Quảng Nam trung phần?
+?P N
+Sông Hàn | Sông Hoài | Sông Thu Bồn | Sông Trà Khúc
+Cu 25
+Sông nào chia cắt nước nhà
+Hai miền Nam Bắc can qua tương tàn?
+?P N
+Sông Bến Hải | Sông Gianh | Sông Thạch Hãn | Sông Nhật Lệ
+Cu 26
+Sông nào vang tiếng thơ thần
+Nức lòng quân sĩ đang chờ phản công?
+?P N
+Sông Như Nguyệt | Sông Bạch Đằng | Sông Lục Đầu | Sông Hồng
+Cu 27
+Sông nào bên đục bên trong?
+?P N
+Sông Thương | Sông Cầu | Sông Đuống | Sông Lục Nam
+Cu 28
+Sông nào nước chảy ngược dòng lạ chưa?
+?P N
+Sông Kỳ Cùng | Sông Bằng Giang | Sông Hiến | Sông Gâm
+Cu 29
+Sông nào chảy xuống Nam phần,
+Đổ ra chín nhánh cửa sông như rồng.
+?P N
+Sông Cửu Long | Sông Đồng Nai | Sông Vàm Cỏ | Sông Sài Gòn
+Cu 30
+Sông nào cọc nhọn giăng hàng,
+Hai phen đuổi bọn tham tàn bắc phương.
+?P N
+Sông Bạch Đằng | Sông Như Nguyệt | Sông Chi Lăng | Sông Rạch Gầm
+Cu 31
+Sông nào đỏ lớp phù sa?
+Sông nào chín nhánh chảy ra Thái Bình?
+?P N
+Sông Hồng và sông Cửu Long | Sông Đà và sông Tiền | Sông Mã và sông Hậu | Sông Lô và sông Đồng Nai
+Cu 32
+Sông nào sông nước hữu tình,
+Ngọt thơm xứ Huế thần kinh mơ màng?
+?P N
+Sông Hương | Sông Hàn | Sông Hoài | Sông Nhật Lệ
+Cu 33
+Sông nào chảy ở trên trời,
+Ngàn sao hội tụ sáng soi đêm dài?
+?P N
+Sông Ngân Hà | Sông Thiên Hà | Sông Sao | Sông Trăng
+Cu 34
+Sông gì có nước mắt?
+Sông gì có vỏ bướm?
+Sông gì tên con số?
+?P N
+Sông Nhật Lệ, sông Mã, sông Ba | Sông Thương, sông Cầu, sông Bốn | Sông Lệ Thủy, sông Bướm, sông Hai | Sông Khóc, sông Nhộng, sông Một
+Cu 35
+Sông nào nước chảy chia hai,
+Ai về Gia Định, Đồng Nai thì về.
+?P N
+Sông Nhà Bè | Sông Sài Gòn | Sông Vàm Cỏ | Sông Soài Rạp
+Cu 36
+Lửa hồng rực sáng sông nào,
+Quân Nguyễn Trung Trực đốt tàu giặc Tây?
+?P N
+Sông Nhật Tảo và sông Vàm Cỏ Đông | Sông Bạch Đằng và sông Hồng | Sông Rạch Gầm và sông Tiền | Sông Cần Giờ và sông Soài Rạp
+Cu 37
+Sông gì có cảng Nhà Rồng
+Giữa lòng thành phố anh hùng, nguy nga?
+?P N
+Sông Sài Gòn | Sông Đồng Nai | Sông Nhà Bè | Sông Bến Nghé
+Cu 38
+Sông gì nổi tiếng thác bờ
+Ngày xưa hung dữ bây giờ hiền ngoan
+Biết làm ra điện thay than
+Ai về thăm cũng ngập tràn niềm vui?
+?P N
+Sông Đà | Sông Lô | Sông Gâm | Sông Chảy
+Cu 39
+Sông gì tên gọi ý xanh
+Ấp yêu xứ sở tự hào Bác sinh?
+?P N
+Sông Lam | Sông Xanh | Sông Biếc | Sông Lục
+Cu 40
+Sông gì tên gọi là Đồng
+Nội địa dài nhất lần thời thứ ba?
+?P N
+Sông Đồng Nai | Sông Đồng Tháp | Sông Đồng Văn | Sông Đồng Hới
+Cu 41
+Không cầu dải yếm làm cầu
+Con thuyền quan họ, miếng trầu trao duyên?
+?P N
+Sông Cầu | Sông Đuống | Sông Thương | Sông Lục Nam
+Cu 42
+Sông Đáy với chỉ một con
+Mà sao lại bảo ba dòng tâm tư?
+?P N
+Sông Ba Lòng | Sông Ba Chẽ | Sông Ba Lai | Sông Ba Rài
+Cu 43
+Lênh đênh qua cửa sông nào
+Khéo tu thì nổi, vụng tu thì chìm?
+?P N
+Cửa sông Thần Phù | Cửa sông Đáy | Cửa sông Hồng | Cửa sông Thái Bình
+Cu 44
+Sông gì khí thế tưng bừng?
+Qua miền Phú Thọ, Việt Trì xưng danh?
+?P N
+Sông Thao | Sông Lô | Sông Đà | Sông Chảy
+Cu 45
+Sông gì chẳng có chiến tranh
+Quanh năm yên ổn xa gần nức danh?
+?P N
+Sông Thái Bình | Sông Hòa Bình | Sông Yên Bình | Sông Thanh Bình
+Cu 46
+Sông gì thảm huyền" thát gào
+Thỏ nai chồn cáo nghe ý thất kinh?
+?P N
+Sông Gâm | Sông Hét | Sông Gào | Sông La
+Cu 47
+Một năm có đủ bốn mùa
+Sông gì nhả lá vàng rơi thêm buồn?
+?P N
+Sông Thu Bồn | Sông Xuân Đài | Sông Hạ Long | Sông Đông Ba
+Cu 48
+Sông gì luôn được nâng niu
+Yêu chiều cũng nặng nói mau nhận quà?
+?P N
+Sông Bé | Sông Nhỏ | Sông Con | Sông Tí
+Cu 49
+Sông gì trỗ chứng muốn nghe
+Đinh tai thối óc như là hòan?
+?P N
+Sông La | Sông Hét | Sông Kêu | Sông Gọi
+Cu 50
+Sông gì nhần nhận công đinh
+Từ bi phổ độ phúc lành trời ban?
+?P N
+Sông Cam Lộ | Sông Từ Bi | Sông Bác Ái | Sông Phước Long
+Cu 51
+Sông nào rừng núi mịt mùng
+Tàu Tây một thuở chìm dòng nước sâu?
+?P N
+Sông Lô | Sông Gâm | Sông Chảy | Sông Mã
+Cu 52
+Sông gì nghe tiếng non tơ
+Trâu con vẫn ghé đôi chờ qua sông?
+?P N
+Sông Bến Nghé | Sông Trâu | Sông Bò | Sông Ngựa
+Cu 53
+Sông nào tên gọi thấy to
+Bắt nguồn Tam Đảo về nơi sông Cầu?
+?P N
+Sông Cà Lồ | Sông Cà Mau | Sông Cà Phê | Sông Cà Cuống
+Cu 54
+Cuộc chiến Nam Bắc tàn lâu,
+Ai nhờ giới tuyến địa đầu ở đâu?
+?P N
+Vĩ tuyến 17, sông Bến Hải | Vĩ tuyến 16, sông Thạch Hãn | Vĩ tuyến 18, sông Gianh | Vĩ tuyến 15, sông Hương
+Cu 55
+Núi nào giữa có Đèo Ngang,
+Xưa từng giúp chúa Nguyễn Hoàng dung thân?
+?P N
+Núi Hoành Sơn | Núi Hồng Lĩnh | Núi Bạch Mã | Núi Hải Vân
+Cu 56
+Núi đẹp nên thơ lại hữu tình
+Bên bờ biển biếc nước trong xanh
+Năm nào cờ đỏ bay trong nắng
+Vẫy gọi dân nghèo bước đấu tranh?
+?P N
+Núi Bài Thơ | Núi Cô Tiên | Núi Yên Tử | Núi Đầu Gỗ
+Cu 57
+Núi nào cao nhất nước ta?
+Núi nào sánh với công cha cao vời?
+?P N
+Núi Hoàng Liên Sơn và Thái Sơn | Núi Ngọc Linh và Núi Ba Vì | Núi Tây Côn Lĩnh và Núi Tản Viên | Núi Pu Si Lung và Núi Tam Đảo
+Cu 58
+Núi nào Lê Lợi hội thề,
+Một lòng tụ nghĩa diệt bè xâm lăng?
+?P N
+Núi Bù Me (Lam Sơn) | Núi Chí Linh | Núi Yên Tử | Núi Quyết
+Cu 59
+Núi nào năm ngọn quây quần
+Kim Mộc Thủy Hỏa Thổ gần bên nhau?
+?P N
+Núi Ngũ Hành Sơn | Núi Thất Sơn | Núi Bà Nà | Núi Langbiang
+Cu 60
+Núi nào trắng rợp hoa lau
+Xưa Đinh Bộ Lĩnh chăn trâu phất cờ?
+?P N
+Núi Mã Yên (Hoa Lư) | Núi Non Nước | Núi Cánh Diều | Núi Kỳ Lân
+Cu 61
+Núi nào Thánh Gióng lên trời?
+?P N
+Núi Sóc Sơn | Núi Ba Vì | Núi Tản Viên | Núi Tam Đảo
+Cu 62
+Xưa kia Lê Lợi ấn quân
+Lam Sơn dấy nghĩa chờ ngày xuất binh.
+Là núi gì
+?P N
+Núi Chí Linh | Núi Lam Sơn | Núi Quyết | Núi Nưa
+Cu 63
+Núi gì bớt giận đừng ghen
+Sợ anh ba vợ mới nên cửa nhà
+?P N
+Núi Ba Thê | Núi Ba Chồng | Núi Ba Vì | Núi Ba Ra
+Cu 64
+Núi gì thì có hai tai
+Dáng cao lồng lộng có bình có tai?
+?P N
+Núi Voi | Núi Mèo | Núi Chuột | Núi Gấu
+Cu 65
+Núi gì Hồng Đức khắc bia,
+Việt Chiêm hai nước phân chia rỏ ràng?
+?P N
+Núi Đá Bia | Núi Đá Chồng | Núi Đá Dựng | Núi Đá Bạc
+Cu 66
+Núi gì dựng đất dựng thành
+Sơn Tinh trận gió hộ chàng Thủy Tinh?
+?P N
+Núi Tản Viên | Núi Ba Vì | Núi Tam Đảo | Núi Sóc
+Cu 67
+Cũng là thân phận nữ nhi
+Một lần nghỉ mát Vũng Tàu khó quên.
+Là núi gì?
+?P N
+Núi Bà Rịa | Núi Bà Đen | Núi Bà Nà | Núi Bà Rá
+Cu 68
+Biên Hòa, Định Quán, Trị An
+Núi nào nằm cạnh, tình ta đong đầy?
+?P N
+Núi Chứa Chan | Núi Chứa Nước | Núi Chứa Tình | Núi Chứa Kho
+Cu 69
+Núi nào chạy dọc miền Trung?
+?P N
+Núi Trường Sơn | Núi Hoàng Liên Sơn | Núi Hoành Sơn | Núi Bạch Mã
+Cu 70
+Chàng đi thiếp ở lại nhà, 
+Núi gì đứng ở bao năm chờ chồng?
+?P N
+Núi Vọng Phu | Núi Hòn Chồng | Núi Hòn Vợ | Núi Đôi
+Cu 71
+Xanh cây, xanh lá, xanh trời
+Núi gì khởi nghĩa mười năm diệt thù?
+?P N
+Núi Lam Sơn | Núi Xanh | Núi Biếc | Núi Lục
+Cu 72
+Núi gì nữ tướng phất cờ
+Giặc Ngô tan xác xấp cờ chạy mau?
+?P N
+Núi Nưa | Núi Bà Triệu | Núi Lê Chân | Núi Bát Nàn
+Cu 73
+Núi gì không phải ấn ông
+Lại màu u ám như mây tóc đen?
+?P N
+Núi Bà Đen | Núi Ông Đen | Núi Cô Đen | Núi Cậu Đen
+Cu 74
+Miền Trung khúc ruột bao đời
+Một đàn ngựa trắng nối đuôi nhau về.
+Là núi gì?
+?P N
+Núi Bạch Mã | Núi Bạch Mộc | Núi Bạch Hổ | Núi Bạch Long
+Cu 75
+Một thành phố biển
+Tên gọi có rồng
+Đủ hậu, đủ bằng
+Biết chăng đáp nhanh.
+?P N
+Nha Trang | Vũng Tàu | Đà Nẵng | Phan Thiết
+Cu 76
+Tên chỉ một tiếng
+Đố ai nhanh miệng
+Thành phố tên gì
+Mau đáp liền đi
+Ghi tên kim bảng
+?P N
+TP Vinh và TP Huế | TP Hồ và TP Cần | TP Đà và TP Lạt | TP Hải và TP Phòng
+Cu 77
+Miếu bà Chúa Xứ núi Sam,
+Ở đâu cho biết để tham khảo cùng?
+?P N
+Châu Đốc - An Giang | Long Xuyên - An Giang | Cao Lãnh - Đồng Tháp | Hà Tiên - Kiên Giang
+Cu 78
+Tên nghe nửa ruộng nửa rừng
+Đố ai ai trời ai từng đáp đi.
+Đó là tỉnh gì
+?P N
+Lâm Đồng | Đồng Nai | Đồng Tháp | Lâm Thao
+Cu 79
+Bốn bình trước, bốn bình sau
+Nhanh tìm 8 tỉnh kể mau khen tài.
+?P N
+Bình Dương, Bình Phước, Bình Định, Bình Thuận, Hòa Bình, Thái Bình, Ninh Bình, Quảng Bình | Bình An, Bình Minh, Bình Chánh, Bình Tân, Yên Bình, Thanh Bình, Tân Bình, Phú Bình | Bình Long, Bình Tuy, Bình Gia, Bình Giã, An Bình, Vĩnh Bình, Trà Bình, Long Bình | Bình Sơn, Bình Lục, Bình Xuyên, Bình Liêu, Bình Đại, Bình Thủy, Bình Giang, Bình Phú
+Cu 80
+Đố chơi, đố chức
+Vừa học vừa vui
+Ai biết giúp tui
+Kể tài 3 tỉnh
+Có ba con vật hiện ra.
+?P N
+Sóc Trăng, Đồng Nai, Sơn La | Gà Rán, Vịt Quay, Heo Sữa | Cá Mau, Bò Tót, Chó Đá | Mèo Vạc, Cáo Lỗi, Chim Sẻ
+Cu 81
+Qua đèo thì đến nơi này,
+Nhìn xem phong cảnh nơi ấy hữu tình.
+Quê hương cụ Phan Châu Trinh,
+Đố ai biết được địa linh tên gì?
+?P N
+Quảng Nam | Quảng Ngãi | Quảng Bình | Quảng Trị
+Cu 82
+Còn thành phố tên là chi?
+Xưa Tây họ gọi lầm là Tourane
+Quanh co một giải sông Hàn,
+Là nhô năm ngọn Ngũ Hành vây quanh.
+?P N
+Đà Nẵng | Hội An | Tam Kỳ | Huế
+Cu 83
+Nơi nào phố cổ vậy anh?
+Là khu du lịch nổi danh bây giờ.
+Xưa Tây họ gọi là Faifo,
+Nghĩa là phồn phố không có nơi giảm.
+?P N
+Hội An | Hà Nội | Huế | Sài Gòn
+Cu 84
+Nơi nào quê mía xứ đường,
+Sông Trà, núi ấn bên Trường Sơn đông?
+?P N
+Quảng Ngãi | Quảng Nam | Bình Định | Phú Yên
+Cu 85
+Tỉnh gì không thấp?
+Tỉnh gì không sâu?
+Tỉnh gì tên chẳng thiếu đâu?
+Tỉnh gì tên chống chiến tranh bao giờ?
+Tỉnh gì không chậm, đáp mau khen tài?
+?P N
+Cao Bằng, Bắc Kạn, Thừa Thiên Huế, Thái Bình (Hòa Bình), Cà Mau | Thấp Bằng, Nam Cạn, Thừa Thiên, Chiến Tranh, Cà Chậm | Lạng Sơn, Tuyên Quang, Hà Tĩnh, Nghệ An, Thanh Hóa | Hà Giang, Yên Bái, Lào Cai, Sơn La, Điện Biên
+Cu 86
+Tên Giang mà chẳng phải sông
+Ấy tên năm tỉnh, ai thông đáp liền
+Em ngoan thi với bạn hiền
+Đáp nhanh đáp đúng, đầu tiên thưởng quà.
+?P N
+Hà Giang, Bắc Giang, An Giang, Tiền Giang, Kiên Giang | Hậu Giang, Long Giang, Trà Giang, Cửu Giang, Nam Giang | Đông Giang, Tây Giang, Nam Giang, Bắc Giang, Trung Giang | Hồng Giang, Đà Giang, Lô Giang, Mã Giang, Cả Giang
+Cu 87
+Thành phố xanh hòa bình
+Soi bóng dòng sông đỏ
+Lịch sử ngàn năm qua
+Bao dấu son còn đó
+Ấy Ba Đình, Đống Đa
+Ấy Hồ Gươm, Tháp Bút
+Mãi mãi bản hùng ca?
+?P N
+Hà Nội | Hải Phòng | Nam Định | Ninh Bình
+Cu 88
+Phía trong quần đảo Thổ Chu,
+Trong vùng vịnh biển tít mù cực nam.
+Đảo nào nước mắm lừng danh,
+Là đảo lớn nhất Việt Nam của mình?
+?P N
+Phú Quốc | Côn Đảo | Lý Sơn | Cát Bà
+Cu 89
+Tỉnh nào tiếp giáp đất Miên,
+Là nơi có núi Bà Đen lâu đời?
+?P N
+Tây Ninh | Bình Phước | Long An | Đồng Tháp
+Cu 90
+Còn xứ nào lại là miền,
+Bạch công tử củng đốt tiền mua vui?
+?P N
+Mỹ Tho | Cần Thơ | Bạc Liêu | Sóc Trăng
+Cu 91
+Nơi nào có bến Ninh Kiều,
+Tây Đô sông nước dập dìu khách thương?
+?P N
+Cần Thơ | Vĩnh Long | Đồng Tháp | An Giang
+Cu 92
+Nơi nào Hòn Ngọc Viễn Đông,
+Cái tên sống mãi trong lòng chúng ta?
+?P N
+Sài Gòn | Hà Nội | Đà Nẵng | Huế
+Cu 93
+Theo ngược lên dòng sông Ba,
+Nỗi buồn muôn thuở gọi là gì đấy?
+?P N
+Buôn Ma Thuột | Pleiku | Kon Tum | Gia Nghĩa
+Cu 94
+Xuôi nam thì đến một miền,
+Nghe tên tỉnh biết vừa yên vừa giàu.
+?P N
+Phú Yên | Bình Định | Khánh Hòa | Ninh Thuận
+Cu 95
+Có Sơn, có Lâm
+Có Hải, có Hà
+Có Tiền, có Bạc
+Có Thơ, có Trăng
+Đố em, đố bạn biết chăng
+Tám tỉnh ai biết, đáp bằng hấu nghe.
+?P N
+Sơn La, Lâm Đồng, Hải Dương, Hà Tĩnh, Tiền Giang, Bạc Liêu, Cần Thơ, Sóc Trăng | Sơn Tây, Lâm Thao, Hải Phòng, Hà Nội, Tiền Hải, Bạc Má, Thơ Mộng, Trăng Khuyết | Sơn Trà, Lâm Viên, Hải Hậu, Hà Đông, Tiền Lương, Bạc Hà, Thơ Ca, Trăng Sao | Sơn Động, Lâm Hà, Hải An, Hà Nam, Tiền Phong, Bạc Liêu, Thơ Ấu, Trăng Rằm
+Cu 96
+Nước nào hình thể cong cong,
+Giống như chữ S, biển Đông xanh màu.
+Từ Nam Quan đến Cà Mau,
+Quê hương một dải không đâu đẹp bằng.
+Bạn ơi có biết hay chăng,
+Một miền đất nước đã rằng: Nước chi?
+?P N
+Việt Nam | Lào | Campuchia | Thái Lan
+Cu 97
+Trên trời có ông sao tua.
+Ở đâu lại có nhiều dừa bạn ơi?
+?P N
+Bến Tre | Trà Vinh | Vĩnh Long | Tiền Giang
+Cu 98
+Ở đâu nước nổi quanh năm
+Cò bay thẳng cánh, mắm kho ủ thầm?
+?P N
+Đồng Tháp | An Giang | Kiên Giang | Cà Mau
+Cu 99
+Nơi nào có gã lang cầu
+Kho ăn, kho mặc, kho hầu mẹ cha?
+?P N
+Hà Nam | Hà Bắc | Hà Tây | Hà Đông
+Cu 100
+Nơi nào thờ tổ Nam phương
+Có non cổ tích có đền Hùng Vương?
+?P N
+Phú Thọ | Vĩnh Phúc | Tuyên Quang | Yên Bái
+Cu 101
+Muốn ăn cơm tấm, canh cần
+Thì về Trinh Tiết chốn tìm với anh?
+?P N
+Hà Tây | Hà Đông | Hà Bắc | Hà Nam
+Cu 102
+Nơi nào biết mấy tự hào
+Tên vàng chói lọi, thay vào tên xưa?
+?P N
+Thành phố Hồ Chí Minh | Thành phố Sài Gòn | Thành phố Gia Định | Thành phố Chợ Lớn
+Cu 103
+Nơi nào có thác Cam Ly
+Có hồ Than Thở người đi sao đành.
+?P N
+Đà Lạt | Bảo Lộc | Di Linh | Đức Trọng
+Cu 104
+Nơi nào nổi tiếng về nem,
+Mỗi khi có dịp đi ngang Khánh Hòa?
+?P N
+Ninh Hòa | Nha Trang | Cam Ranh | Vạn Ninh
+Cu 105
+Xe vừa qua huyện Sông Cầu,
+Hai bên đồng ruộng xanh màu bình yên.
+Bạn ơi, cho biết cái tên,
+Thành phố núi Nhạn nằm bên sông Đà?
+?P N
+Tuy Hòa | Quy Nhơn | Nha Trang | Phan Rang
+Cu 106
+Còn nơi này trong ca dao,
+Nổi danh về nghệ tài cao một thời.
+Ai về xứ ấy mà coi,
+Con gái cũng biết múa roi đi quyền?
+?P N
+Bình Định | Phú Yên | Quảng Ngãi | Quảng Nam
+Cu 107
+Nơi nào hang thẳm rừng xa
+Bác ở vạch đường đánh Nhật, đuổi Tây?
+?P N
+Cao Bằng | Bắc Kạn | Lạng Sơn | Tuyên Quang
+Cu 108
+Nơi nào có đất đền thờ,
+Hùng Vương, quốc tổ của người Việt Nam?
+?P N
+Phú Thọ | Hà Nội | Ninh Bình | Thanh Hóa
+`;
+
+let questions = [];
+function parseData() {
+    const rawQuestions = rawText.split(/Cu \d+/);
+    rawQuestions.shift();
+    questions = rawQuestions.map((block, index) => {
+        const parts = block.split('?P N');
+        if (parts.length >= 2) {
+            // Tách đáp án đúng và các đáp án nhiễu bằng ký tự '|'
+            const answerParts = parts[1].trim().split('|');
+            const correct = answerParts[0].trim();
+            // Các đáp án nhiễu (nếu không có thì để mảng rỗng)
+            const distractors = answerParts.slice(1).map(s => s.trim());
+
+            return {
+                id: index + 1,
+                question: parts[0].trim().replace(/\n/g, '<br>'),
+                correct: correct,
+                distractors: distractors
+            };
+        }
+        return null;
+    }).filter(q => q !== null);
+}
+parseData();
+
+// --- GAME STATE ---
+let gameState = {
+    teamMembers: {1: 0, 2: 0, 3: 0, 4: 0},
+    scores: {1: 0, 2: 0, 3: 0, 4: 0},
+    currentQuestion: null,
+    currentCorrectIndex: -1
+};
+
+let timerInterval;
+let timeLeft = 10;
+
+function switchTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(`tab-${tabName}`).classList.add('active');
+    const btns = document.querySelectorAll('.nav-btn');
+    if(tabName === 'team') btns[0].classList.add('active'); else btns[1].classList.add('active');
+}
+
+// --- WHEEL LOGIC ---
+const wheel = document.getElementById('wheel');
+let rotation = 0;
+let spinning = false;
+
+function spinWheel() {
+    if (spinning) return;
+    spinning = true;
+    const randomDeg = Math.floor(Math.random() * 360);
+    const totalRotation = rotation + 1800 + randomDeg;
+    rotation = totalRotation;
+    wheel.style.transform = `rotate(${totalRotation}deg)`;
+    setTimeout(() => {
+        spinning = false;
+        calculateTeam(totalRotation % 360);
+    }, 4000);
+}
+
+function calculateTeam(deg) {
+    const actualDeg = (360 - deg) % 360;
+    let team = 0;
+    if (actualDeg >= 0 && actualDeg < 90) team = 1; 
+    else if (actualDeg >= 90 && actualDeg < 180) team = 2;
+    else if (actualDeg >= 180 && actualDeg < 270) team = 3;
+    else team = 4;
+
+    const resultDiv = document.getElementById('teamResult');
+    if (gameState.teamMembers[team] >= 12) {
+        resultDiv.innerHTML = `Đội ${team} đã đủ người!`;
+        resultDiv.style.color = 'red';
+    } else {
+        gameState.teamMembers[team]++;
+        document.getElementById(`stat-${team}`).innerText = `${gameState.teamMembers[team]}/12`;
+        resultDiv.innerHTML = `Chúc mừng! Về <span style="color:var(--team-${team})">ĐỘI ${team}</span>`;
+        resultDiv.style.color = '#333';
+    }
+}
+
+// --- GAME LOGIC & TIMER ---
+function initBoard() {
+    const board = document.getElementById('gameBoard');
+    board.innerHTML = '';
+    questions.forEach((q) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `card-${q.id}`;
+        card.innerText = q.id;
+        card.onclick = () => openQuestion(q);
+        board.appendChild(card);
+    });
+}
+
+function openQuestion(q) {
+    if (document.getElementById(`card-${q.id}`).classList.contains('answered')) return;
+
+    gameState.currentQuestion = q;
+    
+    const title = document.getElementById('modalTitle');
+    const text = document.getElementById('questionText');
+    const grid = document.getElementById('answersGrid');
+    const revealBtn = document.getElementById('revealBtn');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const startTimerBtn = document.getElementById('startTimerBtn');
+    
+    title.innerText = `CÂU HỎI SỐ ${q.id}`;
+    text.innerHTML = q.question;
+    grid.innerHTML = '';
+    revealBtn.disabled = false;
+    revealBtn.innerText = "HIỆN ĐÁP ÁN";
+    
+    // Reset Timer
+    clearInterval(timerInterval);
+    timeLeft = 10;
+    timerDisplay.innerText = timeLeft;
+    timerDisplay.style.color = "var(--accent-color)";
+    startTimerBtn.disabled = false;
+    
+    for(let i=1; i<=4; i++) {
+        const box = document.getElementById(`box-team-${i}`);
+        const sel = document.getElementById(`select-team-${i}`);
+        box.className = 'team-select-box';
+        sel.value = "-1";
+        sel.disabled = false;
+    }
+
+    // --- LOGIC LẤY ĐÁP ÁN THỦ CÔNG (Hardcoded) ---
+    let options = [q.correct];
+    
+    // Nếu trong dữ liệu có sẵn đáp án nhiễu (distractors), hãy dùng nó
+    if (q.distractors && q.distractors.length > 0) {
+        options = options.concat(q.distractors);
+    } else {
+        // Fallback (phòng hờ): Nếu chưa nhập nhiễu thì lấy ngẫu nhiên như cũ
+        while (options.length < 4) {
+            const rQ = questions[Math.floor(Math.random() * questions.length)];
+            if (rQ.correct !== q.correct && !options.includes(rQ.correct)) options.push(rQ.correct);
+        }
+    }
+    
+    // Trộn đáp án
+    options.sort(() => Math.random() - 0.5);
+    // ------------------------------------------------
+
+    gameState.currentCorrectIndex = options.findIndex(o => o === q.correct);
+
+    const labels = ['A', 'B', 'C', 'D'];
+    options.forEach((opt, idx) => {
+        const div = document.createElement('div');
+        div.className = 'answer-box';
+        div.id = `ans-${idx}`;
+        div.innerHTML = `<b>${labels[idx]}.</b> ${opt}`;
+        grid.appendChild(div);
+    });
+
+    document.getElementById('modalOverlay').classList.add('open');
+}
+
+function startTimer() {
+    const startBtn = document.getElementById('startTimerBtn');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const alarmSound = document.getElementById('sound-alarm');
+    
+    startBtn.disabled = true;
+    
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.innerText = timeLeft;
+        
+        if (timeLeft <= 3) {
+            timerDisplay.style.color = "red";
+        }
+        
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            timerDisplay.innerText = "0"; 
+            alarmSound.currentTime = 0;
+            alarmSound.play().catch(()=>{});
+        }
+    }, 1000);
+}
+
+function revealAnswer() {
+    clearInterval(timerInterval);
+    document.getElementById('timerDisplay').innerText = "---";
+
+    const correctIdx = gameState.currentCorrectIndex;
+    const correctBox = document.getElementById(`ans-${correctIdx}`);
+    correctBox.classList.add('correct-reveal');
+
+    let anyCorrect = false;
+    for (let i = 1; i <= 4; i++) {
+        const select = document.getElementById(`select-team-${i}`);
+        const box = document.getElementById(`box-team-${i}`);
+        const val = parseInt(select.value);
+        
+        select.disabled = true;
+        if (val === -1) continue;
+
+        if (val === correctIdx) {
+            box.classList.add('correct-team');
+            gameState.scores[i] += 10;
+            document.getElementById(`score-${i}`).innerText = `Đội ${i}: ${gameState.scores[i]}`;
+            anyCorrect = true;
+        } else {
+            box.classList.add('wrong-team');
+        }
+    }
+
+    if (anyCorrect) document.getElementById('sound-correct').play().catch(()=>{});
+    else document.getElementById('sound-wrong').play().catch(()=>{});
+
+    const card = document.getElementById(`card-${gameState.currentQuestion.id}`);
+    if(card) card.classList.add('answered');
+    
+    document.getElementById('revealBtn').disabled = true;
+    document.getElementById('revealBtn').innerText = "XONG";
+}
+
+function closeModal() {
+    clearInterval(timerInterval);
+    document.getElementById('modalOverlay').classList.remove('open');
+}
+
+initBoard();
+
+</script>
+</body>
+</html>
